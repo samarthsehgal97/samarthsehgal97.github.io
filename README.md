@@ -15,3 +15,8 @@ git push origin "$(git commit-tree 'main^{tree}' -p origin/gh-pages -m 'Deploy')
 ```
 
 The previous Gatsby site is kept on the `gatsby-2021` branch.
+
+## Updating the résumé
+
+Replace both `resume.pdf` and `static/resume.pdf` with the same file. The old portfolio page links to the second one.
+Remove the phone number first: this repo is public.
