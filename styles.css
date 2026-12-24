@@ -140,14 +140,29 @@ footer p{margin-top:1rem;color:#dbe8e1}
   .lessons,.now-intro,.stack,.creds{grid-template-columns:1fr}
 }
 @media(max-width:44rem){
-  .hero-grid{grid-template-columns:1fr;gap:0}
-  .hero-grid{flex:1;align-content:space-between}
-  .hero-text{padding-bottom:1rem}
-  .portrait{width:min(20rem,85%);margin-inline:auto}
+  .nav{padding-block:.75rem .25rem;gap:0 2rem}
+  .nav ul{width:100%;justify-content:space-between;gap:0 .5rem;font-size:clamp(.8rem,3.9vw,.9375rem)}
+  .hero-grid{flex:1;grid-template-columns:1fr;gap:0}
+  .hero-text{padding-block:1.25rem 1rem;align-self:start}
+  .hero h1{font-size:clamp(1.7rem,9.1vw,3.4rem);text-wrap:wrap}
+  .hero-text>p{margin-top:1rem;font-size:1.0625rem;line-height:1.5}
+  .hero-text>.actions{margin-top:1.25rem;gap:.5rem 1.25rem}
+  .hero .button{padding:.7rem 1.1rem}
+  .portrait{--w:min(20rem,85vw);width:var(--w);margin-inline:auto}
   .flow{grid-template-columns:1fr}
   .flow svg{width:4.5rem;transform:rotate(90deg);margin:.75rem 0 .75rem -.5rem}
-  .nav ul{gap:0 1rem;font-size:.9375rem}
   summary{grid-template-columns:1fr}
   summary .track{grid-row:auto}
+}
+/* tall enough: the opening screen holds the text and the whole face */
+@media(max-width:44rem) and (min-height:41rem){
+  .hero{height:100vh;height:100svh}
+  .hero-grid{grid-template-rows:auto minmax(0,1fr)}
+  .portrait{--w:clamp(13rem,100svh - 28rem,20rem);align-self:end;height:100%;max-height:calc(var(--w)*1.295);padding-top:0}
+  .portrait img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
+}
+/* too short for that: keep the photo entirely below the opening screen */
+@media(max-width:44rem) and (max-height:40.99rem){
+  .hero-text{min-height:calc(100svh - 6.25rem)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track i{animation:none}.model *,.layer{transition:none!important}}
