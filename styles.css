@@ -64,12 +64,23 @@ details[open] .dates::after{content:"\2212"}
 .detail li{margin-top:.35rem}
 .detail li::marker{color:var(--green-2)}
 
+/* current role */
+.now{background:var(--wattle)}
+.now :focus-visible{outline-color:var(--ink)}
+.now-intro{display:grid;grid-template-columns:1.35fr 1fr;gap:1.75rem clamp(2rem,5vw,4.5rem);align-items:end}
+.now-intro h2{font-size:clamp(1.9rem,3.9vw,3.1rem)}
+.now-intro p+p{margin-top:1.25rem}
+.go{font-weight:650}
+.flow{display:grid;grid-template-columns:1fr clamp(3.5rem,8vw,7.5rem) 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:clamp(2.5rem,5vw,4rem)}
+.flow li{font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.35;padding-block:.75rem;border-top:1px solid #12211b55}
+.flow ul{margin-top:1rem}
+.flow svg{display:block;width:100%}
+
 /* lessons */
-.lessons{background:var(--wattle)}
-.lessons .wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem clamp(2rem,6vw,5rem)}
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem clamp(2rem,6vw,5rem);padding-top:0}
+.lessons p{margin-top:.75rem;color:var(--muted)}
 .lessons ul{list-style:none;padding:0}
-.lessons li{font-size:clamp(1.15rem,1.9vw,1.4rem);line-height:1.4;padding-block:1.1rem;border-top:1px solid #12211b40}
-.lessons li:first-child{border:0;padding-top:.2rem}
+.lessons li{line-height:1.45;padding-block:.9rem;border-top:1px solid var(--line)}
 
 /* leadership stack */
 .stack{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem clamp(2rem,5vw,4.5rem);align-items:center}
@@ -115,13 +126,15 @@ footer p{margin-top:1rem;color:#dbe8e1}
   summary .track{grid-row:2;grid-column:1/-1;height:1rem}
   .dates{align-self:start}
   .detail{margin-left:0}
-  .lessons .wrap,.stack,.creds{grid-template-columns:1fr}
+  .lessons,.now-intro,.stack,.creds{grid-template-columns:1fr}
 }
 @media(max-width:44rem){
   .hero-grid{grid-template-columns:1fr;gap:0}
   .hero-text{padding-bottom:1rem}
   .portrait{width:min(20rem,85%);margin-inline:auto}
-  .nav ul{gap:0 1.15rem;font-size:.9375rem}
+  .flow{grid-template-columns:1fr}
+  .flow svg{width:4.5rem;transform:rotate(90deg);margin:.75rem 0 .75rem -.5rem}
+  .nav ul{gap:0 1rem;font-size:.9375rem}
   summary{grid-template-columns:1fr}
   summary .track{grid-row:auto}
 }
