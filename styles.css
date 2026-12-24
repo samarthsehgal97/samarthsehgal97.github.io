@@ -128,9 +128,6 @@ dd{margin:.15rem 0 0;color:var(--muted)}
 .creds{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem clamp(2rem,6vw,5rem);padding-top:0}
 #credentials{scroll-margin-top:2.5rem}
 .ledger{margin-top:1.5rem}
-.past{margin-top:2rem;font-size:1.0625rem}
-.past+.ledger{margin-top:.75rem}
-.past+.ledger li{padding-block:.6rem;font-weight:400}
 .ledger li{display:flex;justify-content:space-between;gap:1.5rem;padding-block:.9rem;border-top:1px solid var(--line);font-weight:600;line-height:1.4}
 .ledger small{display:block;font-size:.9375rem;font-weight:400;color:var(--muted);margin-top:.15rem}
 .ledger time{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
