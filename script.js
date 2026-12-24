@@ -29,11 +29,18 @@ stack.addEventListener('click', event => {
 });
 pick('people');
 
-// Mark the current section in the menu.
+// Mark the current section in the menu. At the end of the page the last sections may be too short
+// to reach the top, so use the menu item that was clicked, or else the last one.
 const links = [...document.querySelectorAll('.nav li a')];
-const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
-  const link = links.find(a => a.hash === `#${target.id}`);
-  if (isIntersecting) link.setAttribute('aria-current', 'true');
-  else link.removeAttribute('aria-current');
-}), { rootMargin: '-35% 0px -64% 0px' });
-links.forEach(a => seen.observe(document.querySelector(a.hash)));
+let clicked = null;
+const mark = () => {
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const passed = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= innerHeight * 0.35);
+  const current = atEnd ? clicked ?? links.at(-1) : passed.at(-1);
+  links.forEach(a => a === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+};
+links.forEach(a => a.addEventListener('click', () => { clicked = a; mark(); }));
+['wheel', 'touchmove', 'keydown'].forEach(type => addEventListener(type, () => { clicked = null; }, { passive: true }));
+addEventListener('scroll', mark, { passive: true });
+addEventListener('resize', mark);
+mark();
