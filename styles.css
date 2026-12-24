@@ -164,6 +164,8 @@ footer p{margin-top:1rem;color:#dbe8e1}
   summary .track{grid-row:auto}
 }
 /* tall enough: the opening screen holds the text and the whole face */
+@media(max-width:22rem){.nav ul{gap:0 .3rem;font-size:.75rem}}
+@media(max-width:19.5rem){:root{--bar:7rem;--stuck:7rem}} /* menu wraps: keep both lines pinned */
 @media(max-width:44rem) and (min-height:41rem){
   .hero{height:calc(100vh - var(--bar));height:calc(100svh - var(--bar))}
   .hero-grid{grid-template-rows:auto minmax(0,1fr)}
