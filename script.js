@@ -28,3 +28,12 @@ stack.addEventListener('click', event => {
   if (layer) pick(layer.dataset.layer);
 });
 pick('people');
+
+// Mark the current section in the menu.
+const links = [...document.querySelectorAll('.nav li a')];
+const seen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+  const link = links.find(a => a.hash === `#${target.id}`);
+  if (isIntersecting) link.setAttribute('aria-current', 'true');
+  else link.removeAttribute('aria-current');
+}), { rootMargin: '-35% 0px -64% 0px' });
+links.forEach(a => seen.observe(document.querySelector(a.hash)));
