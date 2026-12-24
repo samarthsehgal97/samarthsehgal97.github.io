@@ -14,10 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d3b2e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Samarth Sehgal","url":"https://samarthsehgal97.github.io/","image":"https://samarthsehgal97.github.io/images/og.png","jobTitle":"Manager, Business Systems and Digital Services","worksFor":{"@type":"Organization","name":"DE International, NSW Department of Education","url":"https://www.deinternational.nsw.edu.au/"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Sydney"},{"@type":"CollegeOrUniversity","name":"Netaji Subhas Institute of Technology"}],"sameAs":["https://www.linkedin.com/in/samarthsehgal","https://github.com/samarthsehgal97"]}
 </script>
@@ -25,7 +23,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
+<div class="bar" id="top">
   <nav class="wrap nav" aria-label="Main">
     <a class="name" href="/">Samarth Sehgal</a>
     <ul>
@@ -36,6 +34,9 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
+</div>
+
+<header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1>I lead technology, and the people who make it work.</h1>
@@ -46,7 +47,7 @@
         <a class="textlink" href="https://www.linkedin.com/in/samarthsehgal">LinkedIn</a>
       </p>
     </div>
-    <div class="portrait"><img src="/images/samarth-sehgal.webp" width="800" height="1036" alt="Samarth Sehgal in a dark suit and tie" fetchpriority="high"></div>
+    <div class="portrait"><img src="/images/samarth-sehgal.webp" srcset="/images/samarth-sehgal-480.webp 480w, /images/samarth-sehgal.webp 800w" sizes="(max-width: 44rem) 20rem, 29rem" width="800" height="1036" alt="Samarth Sehgal in a dark suit and tie" fetchpriority="high"></div>
   </div>
 </header>
 
@@ -89,7 +90,7 @@
 <section class="wrap" id="leadership">
   <div class="intro">
     <h2>My stack has people at the bottom</h2>
-    <p>Every technologist has a stack. This is the one I lead with, and everything rests on the lowest layer.</p>
+    <p>This is the stack I lead with, and everything rests on the lowest layer. Choose a layer to see what I’ve done there.</p>
   </div>
   <div class="stack" id="stack">
     <div class="model">
@@ -145,8 +146,8 @@
 
 <section class="wrap" id="career">
   <div class="intro">
-    <h2>Run history</h2>
-    <p>From intern to manager since 2020, drawn to scale. Open a row for the details, or <a href="/resume.pdf?v=2">view my résumé (PDF)</a>.</p>
+    <h2>Career, drawn to scale</h2>
+    <p>From intern to manager since 2020. Open any role for the details, or <a href="/resume.pdf?v=2">view my résumé (PDF)</a>.</p>
   </div>
 
   <div class="chart" id="chart">
@@ -310,13 +311,18 @@
   <div>
     <h2>Certifications</h2>
     <ul class="ledger">
-      <li><span>Power Platform App Maker Associate<small>Microsoft</small></span><time>2024</time></li>
-      <li><span>Professional Scrum Master I<small>Scrum.org</small></span><time>2023</time></li>
-      <li><span>Certified Professional Developer<small>SS&amp;C Blue Prism</small></span><time>2022</time></li>
-      <li><span>Advanced RPA Developer (A360)<small>Automation Anywhere</small></span><time>2022</time></li>
-      <li><span>Certified Advanced RPA Developer<small>UiPath</small></span><time>2021</time></li>
+      <li><span><a href="https://www.credly.com/badges/4edc7765-c3ac-4113-9b26-24a45516ee89/">Professional Scrum Master I</a><small>Scrum.org</small></span><time>2023</time></li>
+      <li><span><a href="https://www.credly.com/badges/43fde903-4a33-4f79-8d99-7a2f92c322f0">Certified Professional Developer</a><small>SS&amp;C Blue Prism</small></span><time>2022</time></li>
     </ul>
-    <p class="note">Previously held, now past their renewal date: Microsoft Azure AI Fundamentals (2025), Power Automate RPA Developer Associate (2025) and Data Analyst Associate (2021).</p>
+    <h3 class="past">Previously held</h3>
+    <ul class="ledger">
+      <li><span>Power Automate RPA Developer Associate<small>Microsoft</small></span><time>2025</time></li>
+      <li><span>Azure AI Fundamentals<small>Microsoft</small></span><time>2025</time></li>
+      <li><span>Power Platform App Maker Associate<small>Microsoft</small></span><time>2024</time></li>
+      <li><span>Advanced RPA Professional (Automation 360)<small>Automation Anywhere</small></span><time>2022</time></li>
+      <li><span>Certified Advanced RPA Developer<small>UiPath</small></span><time>2021</time></li>
+      <li><span>Data Analyst Associate<small>Microsoft</small></span><time>2021</time></li>
+    </ul>
   </div>
   <div>
     <h2>Education and research</h2>
@@ -334,9 +340,9 @@
     <h2>Let’s talk about your technology and your team</h2>
     <p>I’m always happy to talk technology leadership, AI or teaching, ideally over a coffee in Sydney.</p>
     <a class="mail" href="mailto:samsehgal97@gmail.com">samsehgal97@gmail.com</a>
-    <p class="actions"><a class="textlink" href="/resume.pdf?v=2">Résumé</a> <a class="textlink" href="https://www.linkedin.com/in/samarthsehgal">LinkedIn</a> <a class="textlink" href="https://github.com/samarthsehgal97">GitHub</a></p>
+    <p class="actions"><a class="textlink" href="/resume.pdf?v=2">Résumé</a> <a class="textlink" href="https://www.linkedin.com/in/samarthsehgal">LinkedIn</a> <a class="textlink" href="https://github.com/samarthsehgal97">GitHub</a> <a class="textlink" href="#top">Back to top</a></p>
   </div>
 </footer>
-<script src="/script.js?v=3"></script>
+<script src="/script.js?v=4"></script>
 </body>
 </html>
