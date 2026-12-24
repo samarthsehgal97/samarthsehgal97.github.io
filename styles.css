@@ -17,7 +17,7 @@ h3{font-size:1.3rem;line-height:1.25;font-weight:650}
 section{padding-block:clamp(4rem,9vw,7rem)}
 
 /* hero */
-.hero{background:var(--green);color:#fff;overflow:hidden}
+.hero{background:var(--green);color:#fff;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.25rem 2rem;padding-block:1.25rem}
 .nav ul{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .nav a{text-decoration:none;display:inline-block;padding-block:.4rem}
@@ -34,6 +34,17 @@ h1{font-size:clamp(2rem,1.1rem + 5.2vw,4.5rem)}
 .portrait{position:relative;padding-top:2rem}
 .portrait::before{content:"";position:absolute;inset:22% 0 0;background:var(--wattle)}
 .portrait img{position:relative;width:100%}
+
+/* fit the whole opening section on shorter screens */
+@media(min-width:44.01rem){
+  .hero-grid{flex:1}
+  .hero h1{font-size:min(clamp(2rem,1.1rem + 5.2vw,4.5rem),9.5svh)}
+  .hero-text{padding-block:clamp(1rem,4svh,6rem)}
+  .portrait{width:min(100%,(100svh - 7.5rem)*.77);justify-self:end}
+}
+
+body.hero{justify-content:center}
+.hero-text p a{white-space:nowrap}
 
 /* career timeline */
 .intro{margin-bottom:2.5rem}
@@ -130,6 +141,7 @@ footer p{margin-top:1rem;color:#dbe8e1}
 }
 @media(max-width:44rem){
   .hero-grid{grid-template-columns:1fr;gap:0}
+  .hero-grid{flex:1;align-content:space-between}
   .hero-text{padding-bottom:1rem}
   .portrait{width:min(20rem,85%);margin-inline:auto}
   .flow{grid-template-columns:1fr}
