@@ -14,3 +14,17 @@ for (let month = 84; month < span; month += 12) {
 
 // The previous site installed an offline cache; remove it for returning visitors.
 navigator.serviceWorker?.getRegistrations().then(regs => regs.forEach(reg => reg.unregister()));
+
+// Leadership stack: show one layer at a time. Without JavaScript, every layer is listed.
+const stack = document.getElementById('stack');
+const pick = name => {
+  stack.querySelectorAll('g').forEach(g => g.classList.toggle('on', g.dataset.layer === name));
+  stack.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.layer === name));
+  stack.querySelectorAll('.layer').forEach(l => l.classList.toggle('on', l.id === `layer-${name}`));
+};
+stack.classList.add('js');
+stack.addEventListener('click', event => {
+  const layer = event.target.closest('[data-layer]');
+  if (layer) pick(layer.dataset.layer);
+});
+pick('people');
